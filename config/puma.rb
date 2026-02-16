@@ -40,3 +40,10 @@ plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]
 # Specify the PID file. Defaults to tmp/pids/server.pid in development.
 # In other environments, only set the PID file if requested.
 pidfile ENV["PIDFILE"] if ENV["PIDFILE"]
+
+if ENV["RAILS_ENV"] == "production"  # 追加
+  bind "unix:///tmp/puma.sock"  # 追加
+else  # 追加
+  port ENV.fetch("PORT") { 3000 }
+end  # 追加
+
